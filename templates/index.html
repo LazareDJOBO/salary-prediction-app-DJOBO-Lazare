@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Prédiction Salaire Avec appli Lazare DJOBO</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #7e4545; padding: 50px; }
+        .container { background-color: #4cb821; padding: 20px; border-radius: 10px; max-width: 400px; margin: auto; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        input[type=number] { width: 100%; padding: 10px; margin: 10px 0; border-radius: 5px; border: 1px solid #ccc; }
+        input[type=submit] { background-color: #6e0e1e; color: rgb(19, 155, 71); padding: 10px 15px; border: none; border-radius: 5px; cursor: pointer; }
+        input[type=submit]:hover { background-color: #9e283c; }
+        .result { margin-top: 20px; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Prédiction du Salaire  AVEC Appli Lazare DJOBO </h2>
+        <form action="/predict" method="post">
+            <label for="YearsExperience">Années d'expérience :</label>
+            <input type="number" id="YearsExperience" name="YearsExperience" step="0.1" min="0" required>
+            <input type="submit" value="Prédire">
+        </form>
+
+        {% if predicted_salary %}
+        <div class="result">
+            Pour {{ years }} années d'expérience, le salaire prédit est : <strong>{{ predicted_salary }} F CFA</strong>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
